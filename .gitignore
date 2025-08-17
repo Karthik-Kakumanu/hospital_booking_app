@@ -1,0 +1,41 @@
+# Miscellaneous
+*.class
+*.lock
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/ios/Flutter/.last_build_id
+/doc/api/
+
+# Android / Gradle
+# Built application files
+*.apk
+*.aab
+*.jar
+*.war
+/android/app/build/
+/android/.gradle/
+/android/captures/
+/android/local.properties
+/android_old/app/build/
+/android_old/.gradle/
+/caches/
+/wrapper/
+
+# IntelliJ
+.idea/
+*.iml

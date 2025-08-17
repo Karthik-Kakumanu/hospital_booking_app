@@ -1,0 +1,61 @@
+name: hospital_booking_app
+description: "A world-class hospital booking application built in Flutter."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # --- FIREBASE ---
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0
+  cloud_firestore: ^4.14.0
+  firebase_storage: ^11.6.0
+
+  # --- STATE MANAGEMENT ---
+  provider: ^6.1.1
+
+  # --- UI & STYLING ---
+  google_fonts: ^6.1.0
+  cupertino_icons: ^1.0.6
+  flutter_svg: ^2.0.10+1
+
+  # --- UI - MOTION/ANIMATION ---
+  flutter_animate: ^4.5.0
+  lottie: ^3.0.0
+  shimmer: ^3.0.0
+  flutter_staggered_animations: ^1.1.1
+
+  # --- UI - ADVANCED WIDGETS ---
+  table_calendar: ^3.0.9
+  pinput: ^4.0.0
+  cached_network_image: ^3.3.1
+  webview_flutter: ^4.4.2
+
+  # --- UTILITIES ---
+  intl: ^0.20.2 # <<<--- THIS IS THE ONLY CHANGE NEEDED
+  image_picker: ^1.0.4
+  geolocator: ^11.0.0
+  geocoding: ^2.1.1
+  shared_preferences: ^2.2.2
+  package_info_plus: ^5.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/lottie/
+    - assets/icons/
+    - assets/team/
