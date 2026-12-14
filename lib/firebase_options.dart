@@ -41,49 +41,46 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCtEyU6_MlT128Pen9bqErkbiAbD4xAVfo',
-    appId: '1:625352821694:web:fd8998f643195edb83c7ef',
-    messagingSenderId: '625352821694',
-    projectId: 'book-my-opcard',
-    authDomain: 'book-my-opcard.firebaseapp.com',
-    storageBucket: 'book-my-opcard.firebasestorage.app',
-    measurementId: 'G-FWLM2F05G8',
+    apiKey: 'AIzaSyCRX3AhtSDMTmwpEZ0zyEoyiXx3rDflBlM',
+    appId: '1:1090592529374:web:968cf9c696fa86609ddb4f',
+    messagingSenderId: '1090592529374',
+    projectId: 'medikonn-pixelkode',
+    authDomain: 'medikonn-pixelkode.firebaseapp.com',
+    storageBucket: 'medikonn-pixelkode.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA-pUZyWiFxBXWIs89X45KAbwsrp9akcT0',
-    appId: '1:625352821694:android:5b96466dde4ecfb483c7ef',
-    messagingSenderId: '625352821694',
-    projectId: 'book-my-opcard',
-    storageBucket: 'book-my-opcard.firebasestorage.app',
+    apiKey: 'AIzaSyBnOLLaRUbUm-1dKzztzsUNt22Owe6woQk',
+    appId: '1:1090592529374:android:92217d388bd626a29ddb4f',
+    messagingSenderId: '1090592529374',
+    projectId: 'medikonn-pixelkode',
+    storageBucket: 'medikonn-pixelkode.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAQDq4JV3rZZKbOIt4MpBHzWVOJjraaWps',
-    appId: '1:625352821694:ios:733ab08dbad4b88183c7ef',
-    messagingSenderId: '625352821694',
-    projectId: 'book-my-opcard',
-    storageBucket: 'book-my-opcard.firebasestorage.app',
-    iosBundleId: 'com.example.hospitalBookingApp',
+    apiKey: 'AIzaSyBtWnrNbiz56NhIlc-ooXe2U2tAtpxgd7A',
+    appId: '1:1090592529374:ios:102502a88de82ca89ddb4f',
+    messagingSenderId: '1090592529374',
+    projectId: 'medikonn-pixelkode',
+    storageBucket: 'medikonn-pixelkode.firebasestorage.app',
+    iosBundleId: 'com.medikonn',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAQDq4JV3rZZKbOIt4MpBHzWVOJjraaWps',
-    appId: '1:625352821694:ios:733ab08dbad4b88183c7ef',
-    messagingSenderId: '625352821694',
-    projectId: 'book-my-opcard',
-    storageBucket: 'book-my-opcard.firebasestorage.app',
-    iosBundleId: 'com.example.hospitalBookingApp',
+    apiKey: 'AIzaSyBtWnrNbiz56NhIlc-ooXe2U2tAtpxgd7A',
+    appId: '1:1090592529374:ios:79e6afe2fe8ce1a09ddb4f',
+    messagingSenderId: '1090592529374',
+    projectId: 'medikonn-pixelkode',
+    storageBucket: 'medikonn-pixelkode.firebasestorage.app',
+    iosBundleId: 'com.medikonn.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCtEyU6_MlT128Pen9bqErkbiAbD4xAVfo',
-    appId: '1:625352821694:web:a69c2067c930484783c7ef',
-    messagingSenderId: '625352821694',
-    projectId: 'book-my-opcard',
-    authDomain: 'book-my-opcard.firebaseapp.com',
-    storageBucket: 'book-my-opcard.firebasestorage.app',
-    measurementId: 'G-4BE21TDXF6',
+    apiKey: 'AIzaSyCRX3AhtSDMTmwpEZ0zyEoyiXx3rDflBlM',
+    appId: '1:1090592529374:web:76a1340c3b9ac8769ddb4f',
+    messagingSenderId: '1090592529374',
+    projectId: 'medikonn-pixelkode',
+    authDomain: 'medikonn-pixelkode.firebaseapp.com',
+    storageBucket: 'medikonn-pixelkode.firebasestorage.app',
   );
-
 }

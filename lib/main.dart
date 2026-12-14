@@ -1,114 +1,97 @@
-// lib/main.dart
+import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
-// Import ALL your providers
-import 'providers/auth_provider.dart';
-import 'providers/admin_provider.dart';
-import 'providers/data_provider.dart';
-import 'providers/booking_provider.dart';
-import 'providers/theme_provider.dart';
-import 'providers/language_provider.dart';
-import 'providers/prescription_provider.dart'; // <<<--- 1. ADD THIS IMPORT
+import 'firebase_options.dart';
+import 'screens/auth_screen.dart';
+import 'screens/patient_app_screen.dart';
+import 'services/demo_data_service.dart';
 
-// Import screens needed for the auth flow
-import 'screens/hospital_splash_screen.dart';
-
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => AdminProvider()),
-        ChangeNotifierProvider(create: (_) => DataProvider()),
-        ChangeNotifierProvider(create: (_) => BookingProvider()),
-        ChangeNotifierProvider(create: (_) => ThemeProvider()),
-        ChangeNotifierProvider(create: (_) => LanguageProvider()),
-        ChangeNotifierProvider(create: (_) => PrescriptionProvider()), // <<<--- 2. ADD THIS LINE
-      ],
-      child: const MyApp(),
-    ),
-  );
+  var firebaseReady = false;
+  try {
+    await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform);
+    firebaseReady = true;
+  } catch (_) {
+    // The review build remains usable when the Firebase project is unavailable.
+  }
+  runApp(MediKonnApp(firebaseReady: firebaseReady));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MediKonnApp extends StatefulWidget {
+  final bool firebaseReady;
+
+  const MediKonnApp({super.key, required this.firebaseReady});
+
+  @override
+  State<MediKonnApp> createState() => _MediKonnAppState();
+}
+
+class _MediKonnAppState extends State<MediKonnApp> {
+  final DemoDataService _data = DemoDataService();
+  bool _demoMode = false;
+  User? _authenticatedUser;
+  StreamSubscription<User?>? _authSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.firebaseReady) {
+      _authSubscription =
+          FirebaseAuth.instance.authStateChanges().listen((user) {
+        if (mounted) setState(() => _authenticatedUser = user);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
+  }
+
+  void _enterDemo() => setState(() => _demoMode = true);
+
+  Future<void> _logout() async {
+    if (widget.firebaseReady) await FirebaseAuth.instance.signOut();
+    if (mounted) {
+      setState(() {
+        _demoMode = false;
+        _authenticatedUser = null;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer2<ThemeProvider, LanguageProvider>(
-      builder: (context, themeProvider, languageProvider, child) {
-        return MaterialApp(
-          title: 'BookMyOPCard',
-          debugShowCheckedModeBanner: false,
-
-          // Using your custom theme builder which is great
-          theme: _buildThemeData(isDark: false),
-          darkTheme: _buildThemeData(isDark: true),
-          themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-
-          locale: languageProvider.currentLocale,
-          supportedLocales: const [
-            Locale('en', ''), // English
-            Locale('hi', ''), // Hindi
-            Locale('te', ''), // Telugu
-          ],
-
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-
-          home: const HospitalSplashScreen(),
-        );
-      },
-    );
-  }
-
-  // Your existing theme builder method (no changes needed here)
-  ThemeData _buildThemeData({required bool isDark}) {
-    final baseTheme = isDark ? ThemeData.dark() : ThemeData.light();
-    final primaryColor = const Color(0xFF1B5E20);
-    final accentColor = const Color(0xFF4CAF50);
-    final primaryTextColor = isDark ? Colors.white70 : primaryColor;
-
-    return baseTheme.copyWith(
-      primaryColor: primaryColor,
-      scaffoldBackgroundColor: isDark ? const Color(0xFF121212) : const Color(0xFFF4F7F6),
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: accentColor,
-        brightness: isDark ? Brightness.dark : Brightness.light,
-        primary: primaryColor,
-        secondary: accentColor,
-      ),
-      textTheme: GoogleFonts.poppinsTextTheme(baseTheme.textTheme),
-      useMaterial3: true,
-      cardTheme: baseTheme.cardTheme.copyWith(
-        elevation: 1,
-        color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      appBarTheme: baseTheme.appBarTheme.copyWith(
-          backgroundColor: Colors.transparent,
+    return MaterialApp(
+      title: 'MediKonn',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B8F83)),
+        scaffoldBackgroundColor: const Color(0xFFF7FAF9),
+        useMaterial3: true,
+        cardTheme: CardThemeData(
+          color: Colors.white,
           elevation: 0,
-          iconTheme: IconThemeData(color: primaryTextColor),
-          titleTextStyle: GoogleFonts.montserrat(
-            fontWeight: FontWeight.bold,
-            color: primaryTextColor,
-            fontSize: 20,
-          )
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        ),
       ),
+      home: _demoMode
+          ? PatientAppScreen(data: _data, demoMode: true, onLogout: _logout)
+          : _authenticatedUser != null
+              ? PatientAppScreen(
+                  data: _data, demoMode: false, onLogout: _logout)
+              : AuthScreen(
+                  firebaseReady: widget.firebaseReady,
+                  onDemoMode: _enterDemo,
+                  onAuthenticated: (_) => setState(() {}),
+                ),
     );
   }
 }

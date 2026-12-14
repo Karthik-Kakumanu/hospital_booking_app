@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "625352821694",
-    "project_id": "book-my-opcard",
-    "storage_bucket": "book-my-opcard.firebasestorage.app"
+    "project_number": "1090592529374",
+    "project_id": "medikonn-pixelkode",
+    "storage_bucket": "medikonn-pixelkode.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:625352821694:android:5b96466dde4ecfb483c7ef",
+        "mobilesdk_app_id": "1:1090592529374:android:92217d388bd626a29ddb4f",
         "android_client_info": {
           "package_name": "com.example.hospital_booking_app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA-pUZyWiFxBXWIs89X45KAbwsrp9akcT0"
+          "current_key": "AIzaSyBnOLLaRUbUm-1dKzztzsUNt22Owe6woQk"
         }
       ],
       "services": {

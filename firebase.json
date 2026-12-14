@@ -1,1 +1,28 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"book-my-opcard","appId":"1:625352821694:android:5b96466dde4ecfb483c7ef","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"book-my-opcard","configurations":{"android":"1:625352821694:android:5b96466dde4ecfb483c7ef","ios":"1:625352821694:ios:733ab08dbad4b88183c7ef","macos":"1:625352821694:ios:733ab08dbad4b88183c7ef","web":"1:625352821694:web:fd8998f643195edb83c7ef","windows":"1:625352821694:web:a69c2067c930484783c7ef"}}}}}}
+{
+  "firestore": {
+    "rules": "firebase.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "medikonn-pixelkode",
+          "appId": "1:1090592529374:android:92217d388bd626a29ddb4f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "medikonn-pixelkode",
+          "configurations": {
+            "android": "1:1090592529374:android:92217d388bd626a29ddb4f",
+            "ios": "1:1090592529374:ios:102502a88de82ca89ddb4f",
+            "macos": "1:1090592529374:ios:79e6afe2fe8ce1a09ddb4f",
+            "web": "1:1090592529374:web:968cf9c696fa86609ddb4f",
+            "windows": "1:1090592529374:web:76a1340c3b9ac8769ddb4f"
+          }
+        }
+      }
+    }
+  }
+}
